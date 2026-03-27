@@ -1,0 +1,58 @@
+﻿# Runtime paths
+paper_dir: ./paper
+processed_pdf_dir: ./processed_pdf
+vault_output_root: ./obsidian_vault
+vault_folders_file: ./vault_folders.yaml
+log_dir: ./logs
+temp_dir: ./temp_markdown
+
+# Batch behavior
+batch_limit_per_run: 3
+move_pdf_after_attempt: true
+
+# Prompt settings
+system_prompt_file: ./prompts/system_prompt.md
+user_prompt: 讲讲这篇paper
+summary_filename_suffix: ""
+prompt:
+  chatbox_attachment_wrapper: true
+
+
+  inject_default_metadata: true
+  metadata_additional_info: ""
+  sequence_messages: true
+
+# OpenRouter
+openrouter:
+  api_key_env: OPENROUTER_API_KEY
+  model: z-ai/glm-5
+  endpoint: https://openrouter.ai/api/v1/chat/completions
+  timeout_seconds: 180
+
+  # Keep null to mimic Chatbox "unset" behavior
+  temperature: null
+  top_p: null
+  max_tokens: null
+
+  # Match Chatbox OpenRouter headers
+  http_referer: https://chatboxai.app
+  x_title: Chatbox AI
+
+  # Chatbox-like retry behavior for transient failures
+  retry:
+    max_attempts: 5
+    initial_delay_seconds: 1.0
+    backoff_factor: 2.0
+    jitter_seconds: 0.25
+    retryable_status: [429, 500, 502, 503, 504]
+
+classification:
+  # Classification happens as a follow-up turn based on the previous explanation.
+  use_classifier_system_message: true
+# Local MinerU parser mode: command or http
+mineru:
+  mode: command
+  timeout_seconds: 7200
+  command_template: "powershell -ExecutionPolicy Bypass -File .\\scripts\\run_mineru_local.ps1 -InputPdf \"{input_pdf}\" -OutputDir \"{output_dir}\""
+  http_endpoint: "http://127.0.0.1:8000/parse"
+

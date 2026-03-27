@@ -1,0 +1,13 @@
+﻿vault_name: MyObsidianVault
+
+allowed_paths:
+  - AI/LLM/Agents
+  - AI/LLM/Alignment
+  - AI/Vision/OCR
+  - Systems/Distributed-Systems/Consensus
+  - Systems/Databases/VectorDB
+  - Math/Optimization
+  - Papers/Survey
+  - Papers/Unsorted
+
+unsorted_fallback: Papers/Unsorted

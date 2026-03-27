@@ -1,0 +1,21 @@
+﻿# Python
+__pycache__/
+*.pyc
+.venv/
+.venv-mineru/
+.uv-cache/
+.uv-python/
+
+# Runtime
+logs/
+temp_markdown/
+processed_pdf/
+.mineru-runtime/
+temp_mineru_test/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Chatbox
+.chatbox-src/
