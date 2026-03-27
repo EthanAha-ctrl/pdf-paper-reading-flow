@@ -62,6 +62,26 @@ $env:OPENROUTER_API_KEY="your_key_here"
 - Runtime caches are redirected to `.mineru-runtime/` under project root.
 - This setup uses CPU by default (`-d cpu`) for stability. You can change device in `scripts/run_mineru_local.ps1`.
 
+## Windows Torch DLL Fix (WinError 1114 / c10.dll)
+If `import torch` fails with `Error loading ... c10.dll`:
+
+1. Recreate `.venv-mineru` from scratch.
+2. Install MSVC runtime and CPU torch cleanly.
+
+```powershell
+# from project root
+rmdir /s /q .venv-mineru
+py -3.11 -m venv .venv-mineru
+.\.venv-mineru\Scripts\Activate.ps1
+python -m pip install -U pip
+python -m pip install -U msvc-runtime intel-openmp
+python -m pip install --no-cache-dir torch==2.11.0+cpu torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+python -c "import torch; print(torch.__version__)"
+```
+
+If it still fails, install/reinstall Microsoft VC++ 2015-2022 x64 redistributable:
+- https://aka.ms/vs/17/release/vc_redist.x64.exe
+
 ## Current Behavior
 - Batch size per run: `batch_limit_per_run` (currently 3)
 - De-dup: compare `paper/*.pdf` with filenames in `processed_pdf/*.pdf`
